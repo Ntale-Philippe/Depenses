@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Dépenses</title>
+  <meta name="description" content="Note tes dépenses et tes entrées en dollars et en francs congolais.">
+  <meta name="theme-color" content="#0D0E0B">
+  <meta name="color-scheme" content="dark">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="preload" href="fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/ibm-plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<main id="app">
+
+  <!-- ============ ÉCRAN 1 : JOURNAL ============ -->
+  <section class="screen" id="screen-journal" data-screen="journal">
+    <header class="hero">
+      <div class="hero-top">
+        <h1>Journal</h1>
+        <span class="pill-date" id="j-date">—</span>
+      </div>
+      <p class="hero-label">Total du jour</p>
+      <div class="split">
+        <div class="split-col">
+          <div class="big" id="j-usd">0,00 $</div>
+          <div class="split-sub">en dollars</div>
+        </div>
+        <div class="split-bar" aria-hidden="true"></div>
+        <div class="split-col">
+          <div class="big" id="j-fc">0 FC</div>
+          <div class="split-sub">en francs</div>
+        </div>
+      </div>
+      <p class="hero-foot" id="j-foot">Rien dépensé aujourd'hui</p>
+    </header>
+
+    <div class="content">
+      <h2 class="section-title">Journal des dépenses</h2>
+      <ul class="oplist" id="j-list"></ul>
+      <p class="empty" id="j-empty">Aucune dépense notée pour l'instant.<br>Écris ta première dépense en bas.</p>
+    </div>
+
+    <form class="dock" id="j-form" autocomplete="off" novalidate>
+      <input class="field" id="j-desc" type="text" maxlength="80" placeholder="Nouvelle dépense : pour quoi ?" enterkeyhint="next">
+      <div class="dock-row">
+        <input class="field field-amount" id="j-amount" type="text" inputmode="decimal" placeholder="Montant" enterkeyhint="done" aria-label="Montant">
+        <div class="seg seg-sm" id="j-cur" role="radiogroup" aria-label="Monnaie">
+          <button type="button" data-cur="FC">FC</button>
+          <button type="button" data-cur="USD">$</button>
+        </div>
+        <button class="btn-plus" type="submit" aria-label="Ajouter la dépense">+</button>
+      </div>
+      <p class="hint" id="j-hint">Le jour et l'heure sont ajoutés tout seuls.</p>
+    </form>
+  </section>
+
+  <!-- ============ ÉCRAN 2 : TOTAUX ============ -->
+  <section class="screen" id="screen-totaux" data-screen="totaux" hidden>
+    <header class="hero">
+      <div class="hero-top">
+        <h1>Totaux</h1>
+        <div class="seg seg-dark" id="t-kind" role="radiogroup" aria-label="Période">
+          <button type="button" data-kind="week">Semaine</button>
+          <button type="button" data-kind="month">Mois</button>
+        </div>
+      </div>
+      <p class="hero-label" id="t-label">Dépenses de la semaine</p>
+      <div class="split">
+        <div class="split-col">
+          <div class="big" id="t-usd">0,00 $</div>
+          <div class="split-sub">en dollars</div>
+        </div>
+        <div class="split-bar" aria-hidden="true"></div>
+        <div class="split-col">
+          <div class="big" id="t-fc">0 FC</div>
+          <div class="split-sub">en francs</div>
+        </div>
+      </div>
+      <div class="period-nav">
+        <button type="button" class="arrow" id="t-prev" aria-label="Période précédente"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <p class="hero-foot" id="t-foot">—</p>
+        <button type="button" class="arrow" id="t-next" aria-label="Période suivante"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </header>
+
+    <div class="content">
+      <div class="duo">
+        <div class="card card-light">
+          <p class="card-label">Entrées</p>
+          <div class="card-big" id="t-in-conv">0,00 $</div>
+          <p class="card-sub" id="t-in-detail">0,00 $ | 0 FC</p>
+        </div>
+        <div class="card card-dark">
+          <p class="card-label">Il te reste</p>
+          <div class="card-big yellow" id="t-left-conv">0,00 $</div>
+          <p class="card-sub" id="t-left-detail">entrées − dépenses</p>
+        </div>
+      </div>
+
+      <h2 class="section-title">Entrées</h2>
+      <form class="inline-form" id="e-form" autocomplete="off" novalidate>
+        <input class="field" id="e-desc" type="text" maxlength="80" placeholder="Nouvelle entrée : d'où vient l'argent ?" enterkeyhint="next">
+        <div class="dock-row">
+          <input class="field field-amount" id="e-amount" type="text" inputmode="decimal" placeholder="Montant" enterkeyhint="done" aria-label="Montant">
+          <div class="seg seg-sm" id="e-cur" role="radiogroup" aria-label="Monnaie">
+            <button type="button" data-cur="USD">$</button>
+            <button type="button" data-cur="FC">FC</button>
+          </div>
+          <button class="btn-plus" type="submit" aria-label="Ajouter l'entrée">+</button>
+        </div>
+        <p class="hint" id="e-hint">Le jour et l'heure sont ajoutés tout seuls.</p>
+      </form>
+      <ul class="oplist" id="e-list"></ul>
+      <p class="empty" id="e-empty">Aucune entrée notée pour l'instant.</p>
+    </div>
+  </section>
+
+  <!-- ============ ÉCRAN 3 : À ACHETER ============ -->
+  <section class="screen" id="screen-achats" data-screen="achats" hidden>
+    <header class="hero">
+      <div class="hero-top">
+        <h1>À ne pas oublier</h1>
+      </div>
+      <div class="huge" id="a-count">0 achat</div>
+    </header>
+
+    <div class="content">
+      <form class="inline-form" id="a-form" autocomplete="off" novalidate>
+        <div class="dock-row">
+          <input class="field" id="a-name" type="text" maxlength="80" placeholder="Ajouter un achat…" enterkeyhint="done">
+          <button class="btn-plus" type="submit" aria-label="Ajouter l'achat">+</button>
+        </div>
+        <button type="button" class="link" id="a-toggle-price">+ prix estimé (si tu veux)</button>
+        <div class="dock-row" id="a-price-row" hidden>
+          <input class="field field-amount" id="a-price" type="text" inputmode="decimal" placeholder="Prix estimé" aria-label="Prix estimé">
+          <div class="seg seg-sm" id="a-cur" role="radiogroup" aria-label="Monnaie du prix">
+            <button type="button" data-cur="FC">FC</button>
+            <button type="button" data-cur="USD">$</button>
+          </div>
+        </div>
+      </form>
+
+      <h2 class="section-title">Liste</h2>
+      <ul class="buylist" id="a-list"></ul>
+      <p class="empty" id="a-empty">Rien à acheter pour l'instant.</p>
+      <p class="hint">Les prix sont juste une idée : ils ne comptent pas dans ton argent.</p>
+
+      <div id="a-done-wrap" hidden>
+        <h2 class="section-title">Déjà acheté</h2>
+        <ul class="buylist" id="a-done"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ÉCRAN 4 : RÉGLAGES ============ -->
+  <section class="screen" id="screen-reglages" data-screen="reglages" hidden>
+    <header class="hero">
+      <div class="hero-top">
+        <h1>Taux du jour</h1>
+        <span class="pill-date">Enregistré tout seul</span>
+      </div>
+      <label class="rate-line" for="r-rate">
+        <span>1 $ =</span>
+        <input id="r-rate" type="text" inputmode="decimal" aria-label="Francs congolais pour 1 dollar">
+        <span>FC</span>
+      </label>
+      <p class="rate-example" id="r-example">Exemple : 10 000 FC ≈ 3,57 $</p>
+      <p class="hero-foot">Change-le dès que le taux bouge. Chaque opération garde le taux du jour où tu l'as notée.</p>
+    </header>
+
+    <div class="content">
+      <div class="card card-dark settings">
+        <div class="setting">
+          <p class="setting-name">Totaux affichés en</p>
+          <div class="seg" id="r-total-cur" role="radiogroup" aria-label="Totaux affichés en">
+            <button type="button" data-cur="USD">$</button>
+            <button type="button" data-cur="FC">FC</button>
+          </div>
+        </div>
+        <div class="setting">
+          <p class="setting-name">Je note surtout en</p>
+          <div class="seg" id="r-input-cur" role="radiogroup" aria-label="Je note surtout en">
+            <button type="button" data-cur="FC">FC</button>
+            <button type="button" data-cur="USD">$</button>
+          </div>
+        </div>
+        <div class="setting setting-col">
+          <p class="setting-name">Sauvegarder mes données</p>
+          <button type="button" class="btn-wide" id="r-backup">Télécharger la sauvegarde</button>
+          <p class="setting-info" id="r-backup-info">Aucune sauvegarde pour l'instant.</p>
+        </div>
+        <div class="setting setting-col">
+          <p class="setting-name">Restaurer une sauvegarde</p>
+          <button type="button" class="btn-wide btn-ghost" id="r-restore">Choisir le fichier…</button>
+          <input type="file" id="r-file" accept=".json,application/json" hidden>
+          <p class="setting-info">Remplace toutes les données de ce téléphone par celles du fichier.</p>
+        </div>
+      </div>
+      <p class="hint center" id="r-storage">Tes données restent sur ce téléphone.</p>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ BARRE D'ONGLETS ============ -->
+<nav class="tabs" aria-label="Navigation">
+  <button type="button" data-tab="journal" class="active">Journal</button>
+  <button type="button" data-tab="totaux">Totaux</button>
+  <button type="button" data-tab="achats">À acheter</button>
+  <button type="button" data-tab="reglages">Réglages</button>
+</nav>
+
+<!-- ============ PANNEAU (modifier / supprimer / confirmer) ============ -->
+<div class="sheet-backdrop" id="sheet" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <div class="sheet-grip" aria-hidden="true"></div>
+    <div id="sheet-body"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>
