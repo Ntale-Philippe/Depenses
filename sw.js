@@ -1,6 +1,6 @@
 /* Service worker : garde toute l'appli dans le téléphone pour qu'elle marche sans internet.
    Quand tu modifies un fichier, change le numéro de VERSION pour que les téléphones se mettent à jour. */
-var VERSION = "depenses-v2";
+var VERSION = "depenses-v3";
 var FILES = [
   "./",
   "./index.html",
