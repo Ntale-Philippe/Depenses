@@ -20,41 +20,42 @@
 
   <!-- ============ ÉCRAN 1 : JOURNAL ============ -->
   <section class="screen" id="screen-journal" data-screen="journal">
-    <header class="hero">
-      <div class="hero-top">
-        <h1>Journal</h1>
-        <span class="pill-date" id="j-date">—</span>
-      </div>
-      <p class="hero-label">Total du jour</p>
-      <div class="split">
-        <div class="split-col">
-          <div class="big" id="j-usd">0,00 $</div>
-          <div class="split-sub">en dollars</div>
-        </div>
-        <div class="split-bar" aria-hidden="true"></div>
-        <div class="split-col">
-          <div class="big" id="j-fc">0 FC</div>
-          <div class="split-sub">en francs</div>
-        </div>
-      </div>
-      <p class="hero-foot" id="j-foot">Rien dépensé aujourd'hui</p>
+    <header class="topbar">
+      <h1>Journal des dépenses</h1>
+      <span class="pill-date" id="j-date">—</span>
     </header>
 
     <div class="content">
-      <h2 class="section-title">Journal des dépenses</h2>
       <ul class="oplist" id="j-list"></ul>
       <p class="empty" id="j-empty">Aucune dépense notée pour l'instant.<br>Écris ta première dépense en bas.</p>
+
+      <div class="card card-total" id="j-total">
+        <p class="card-label">Total du jour</p>
+        <div class="split">
+          <div class="split-col">
+            <div class="big" id="j-usd">0,00 $</div>
+            <div class="split-sub">en dollars</div>
+          </div>
+          <div class="split-bar" aria-hidden="true"></div>
+          <div class="split-col">
+            <div class="big" id="j-fc">0 FC</div>
+            <div class="split-sub">en francs</div>
+          </div>
+        </div>
+        <p class="hero-foot" id="j-foot">Rien dépensé aujourd'hui</p>
+      </div>
     </div>
 
     <form class="dock" id="j-form" autocomplete="off" novalidate>
-      <input class="field" id="j-desc" type="text" maxlength="80" placeholder="Nouvelle dépense : pour quoi ?" enterkeyhint="next">
+      <p class="dock-title">Ajouter une dépense</p>
+      <input class="field field-big" id="j-desc" type="text" maxlength="80" placeholder="Nouvelle dépense : pour quoi ?" enterkeyhint="next">
       <div class="dock-row">
-        <input class="field field-amount" id="j-amount" type="text" inputmode="decimal" placeholder="Montant" enterkeyhint="done" aria-label="Montant">
-        <div class="seg seg-sm" id="j-cur" role="radiogroup" aria-label="Monnaie">
+        <input class="field field-big field-amount" id="j-amount" type="text" inputmode="decimal" placeholder="Montant" enterkeyhint="done" aria-label="Montant">
+        <div class="seg seg-big" id="j-cur" role="radiogroup" aria-label="Monnaie">
           <button type="button" data-cur="FC">FC</button>
           <button type="button" data-cur="USD">$</button>
         </div>
-        <button class="btn-plus" type="submit" aria-label="Ajouter la dépense">+</button>
+        <button class="btn-plus btn-plus-big" type="submit" aria-label="Ajouter la dépense">+</button>
       </div>
       <p class="hint" id="j-hint">Le jour et l'heure sont ajoutés tout seuls.</p>
     </form>

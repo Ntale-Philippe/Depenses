@@ -1,6 +1,6 @@
 /* Service worker : garde toute l'appli dans le téléphone pour qu'elle marche sans internet.
    Quand tu modifies un fichier, change le numéro de VERSION pour que les téléphones se mettent à jour. */
-var VERSION = "depenses-v1";
+var VERSION = "depenses-v2";
 var FILES = [
   "./",
   "./index.html",
@@ -14,7 +14,8 @@ var FILES = [
   "./fonts/bricolage-grotesque.woff2",
   "./fonts/ibm-plex-mono-400.woff2",
   "./fonts/ibm-plex-mono-500.woff2",
-  "./fonts/ibm-plex-mono-600.woff2"
+  "./fonts/ibm-plex-mono-600.woff2",
+  "./fonts/ibm-plex-mono-700.woff2"
 ];
 
 self.addEventListener("install", function (event) {
