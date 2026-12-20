@@ -1,16 +1,16 @@
 /* Service worker : garde toute l'appli dans le téléphone pour qu'elle marche sans internet.
    Quand tu modifies un fichier, change le numéro de VERSION pour que les téléphones se mettent à jour. */
-var VERSION = "depenses-v5";
+var VERSION = "depenses-v6";
 var FILES = [
   "./",
   "./index.html",
   "./styles.css",
   "./app.js",
   "./manifest.webmanifest",
-  "./icons/icon-192.png",
-  "./icons/icon-512.png",
-  "./icons/icon-maskable-512.png",
-  "./icons/apple-touch-icon.png",
+  "./icons/icon-192-dore.png",
+  "./icons/icon-512-dore.png",
+  "./icons/icon-maskable-512-dore.png",
+  "./icons/apple-touch-icon-dore.png",
   "./fonts/bricolage-grotesque.woff2",
   "./fonts/ibm-plex-mono-400.woff2",
   "./fonts/ibm-plex-mono-500.woff2",
