@@ -284,7 +284,7 @@ button { cursor: pointer; }
 /* ===== Petit message ===== */
 .toast {
   position: fixed; left: 50%; transform: translateX(-50%);
-  bottom: calc(var(--tabs-h) + var(--safe-b) + 230px);
+  bottom: calc(var(--tabs-h) + var(--safe-b) + 24px);
   z-index: 60; max-width: 90vw;
   background: var(--text); color: var(--black);
   font-weight: 700; font-size: 15px; padding: 12px 18px; border-radius: 999px;
@@ -337,3 +337,30 @@ button { cursor: pointer; }
 .card-total .big { font-size: 21px; white-space: nowrap; }
 .card-total .split { gap: 10px; }
 .card-total .hero-foot { font-size: 13px; }
+
+/* ===== Page « Noter » : seulement le formulaire, en grand ===== */
+#screen-journal { padding-bottom: calc(var(--tabs-h) + var(--safe-b) + 24px); }
+.add-form {
+  margin: 14px 16px 0; padding: 18px 16px 16px;
+  background: var(--gray); border: 1px solid var(--gray-border); border-top: 3px solid var(--yellow);
+  border-radius: 26px;
+}
+.add-label {
+  display: block; margin: 16px 4px 8px;
+  font-family: var(--font-mono); font-size: 13px; font-weight: 700;
+  color: var(--yellow); text-transform: uppercase; letter-spacing: .08em;
+}
+.add-form > .add-label:first-child { margin-top: 0; }
+.field-huge { min-height: 72px; font-size: 30px; text-align: center; letter-spacing: -0.01em; }
+.field-huge::placeholder { font-size: 22px; font-weight: 600; }
+.seg-full { display: flex; width: 100%; }
+.seg-full button { flex: 1; min-height: 56px; font-size: 18px; }
+.btn-add {
+  display: block; width: 100%; margin-top: 22px; min-height: 66px;
+  border: none; border-radius: 999px; background: var(--yellow); color: var(--black);
+  font-size: 21px; font-weight: 800;
+}
+.btn-add:active { transform: scale(.97); }
+.tabs { gap: 2px; padding-left: 6px; padding-right: 6px; }
+.tabs button { font-size: 13.5px; padding: 0 2px; }
+@media (max-width: 370px) { .tabs button { font-size: 12.5px; } }

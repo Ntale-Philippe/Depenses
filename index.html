@@ -18,8 +18,33 @@
 
 <main id="app">
 
+  <!-- ============ ÉCRAN 0 : NOTER UNE DÉPENSE ============ -->
+  <section class="screen" id="screen-noter" data-screen="noter">
+    <header class="topbar">
+      <h1>Nouvelle dépense</h1>
+      <span class="pill-date" id="n-date">—</span>
+    </header>
+
+    <form class="add-form" id="j-form" autocomplete="off" novalidate>
+      <label class="add-label" for="j-desc">Pour quoi ?</label>
+      <input class="field field-big" id="j-desc" type="text" maxlength="80" placeholder="Ex. : taxi, pain, crédit…" enterkeyhint="next">
+
+      <label class="add-label" for="j-amount">Combien ?</label>
+      <input class="field field-big field-amount field-huge" id="j-amount" type="text" inputmode="decimal" placeholder="Montant" enterkeyhint="done">
+
+      <p class="add-label">En quelle monnaie ?</p>
+      <div class="seg seg-full" id="j-cur" role="radiogroup" aria-label="Monnaie">
+        <button type="button" data-cur="FC">FC (francs)</button>
+        <button type="button" data-cur="USD">$ (dollars)</button>
+      </div>
+
+      <button class="btn-add" type="submit">+ Ajouter la dépense</button>
+      <p class="hint center" id="j-hint">Le jour et l'heure sont ajoutés tout seuls.</p>
+    </form>
+  </section>
+
   <!-- ============ ÉCRAN 1 : JOURNAL ============ -->
-  <section class="screen" id="screen-journal" data-screen="journal">
+  <section class="screen" id="screen-journal" data-screen="journal" hidden>
     <header class="topbar">
       <h1>Journal des dépenses</h1>
       <span class="pill-date" id="j-date">—</span>
@@ -27,7 +52,7 @@
 
     <div class="content">
       <ul class="oplist" id="j-list"></ul>
-      <p class="empty" id="j-empty">Aucune dépense notée pour l'instant.<br>Écris ta première dépense en bas.</p>
+      <p class="empty" id="j-empty">Aucune dépense notée pour l'instant.<br>Va dans « Noter » pour écrire ta première dépense.</p>
 
       <div class="card card-total" id="j-total">
         <p class="card-label">Total du jour</p>
@@ -46,19 +71,6 @@
       </div>
     </div>
 
-    <form class="dock" id="j-form" autocomplete="off" novalidate>
-      <p class="dock-title">Ajouter une dépense</p>
-      <input class="field field-big" id="j-desc" type="text" maxlength="80" placeholder="Nouvelle dépense : pour quoi ?" enterkeyhint="next">
-      <div class="dock-row">
-        <input class="field field-big field-amount" id="j-amount" type="text" inputmode="decimal" placeholder="Montant" enterkeyhint="done" aria-label="Montant">
-        <div class="seg seg-big" id="j-cur" role="radiogroup" aria-label="Monnaie">
-          <button type="button" data-cur="FC">FC</button>
-          <button type="button" data-cur="USD">$</button>
-        </div>
-        <button class="btn-plus btn-plus-big" type="submit" aria-label="Ajouter la dépense">+</button>
-      </div>
-      <p class="hint" id="j-hint">Le jour et l'heure sont ajoutés tout seuls.</p>
-    </form>
   </section>
 
   <!-- ============ ÉCRAN 2 : TOTAUX ============ -->
@@ -211,7 +223,8 @@
 
 <!-- ============ BARRE D'ONGLETS ============ -->
 <nav class="tabs" aria-label="Navigation">
-  <button type="button" data-tab="journal" class="active">Journal</button>
+  <button type="button" data-tab="noter" class="active">Noter</button>
+  <button type="button" data-tab="journal">Journal</button>
   <button type="button" data-tab="totaux">Totaux</button>
   <button type="button" data-tab="achats">À acheter</button>
   <button type="button" data-tab="reglages">Réglages</button>

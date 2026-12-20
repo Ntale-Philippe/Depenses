@@ -267,6 +267,7 @@
   function renderJournal() {
     var now = new Date();
     var cur = data.reglages.monnaieTotaux;
+    $("n-date").textContent = JOURS_COURTS[now.getDay()] + ". " + now.getDate() + " " + MOIS_COURTS[now.getMonth()].toUpperCase().replace(".", "");
     $("j-date").textContent = JOURS_COURTS[now.getDay()] + ". " + now.getDate() + " " + MOIS_COURTS[now.getMonth()].toUpperCase().replace(".", "") ;
     var t = totals(data.operations, "depense", dayRange(now), cur);
     $("j-usd").textContent = fmtUSD(-t.USD, true);
@@ -596,7 +597,7 @@
   /* =========================================================
      11. NAVIGATION
      ========================================================= */
-  var current = "journal";
+  var current = "noter";
   function showTab(name) {
     current = name;
     Array.prototype.forEach.call(document.querySelectorAll(".screen"), function (s) {
@@ -701,7 +702,7 @@
       if (action === "toggle") {
         a.fait = !a.fait; save(); renderAchats();
       } else if (action === "note") {
-        showTab("journal");
+        showTab("noter");
         $("j-desc").value = a.nom;
         $("j-amount").focus();
         toast("Tape le vrai montant");
