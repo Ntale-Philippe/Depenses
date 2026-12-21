@@ -324,6 +324,13 @@
   var tKind = "week";
   var tOffset = 0;
 
+  function fillDetail(node, usd, fc) {
+    node.textContent = "";
+    node.appendChild(el("span", "nowrap", fmtUSD(usd, "always")));
+    node.appendChild(document.createTextNode(" | "));
+    node.appendChild(el("span", "nowrap", fmtFC(fc, "always")));
+  }
+
   function renderTotaux() {
     var now = new Date();
     var cur = data.reglages.monnaieTotaux;
@@ -332,21 +339,19 @@
     $("t-label").textContent = tKind === "week" ? "Dépenses de la semaine" : "Dépenses du mois";
 
     var dep = totals(data.operations, "depense", range, cur);
-    var ent = totals(data.operations, "entree", range, cur);
     $("t-usd").textContent = fmtUSD(-dep.USD, true);
     $("t-fc").textContent = fmtFC(-dep.FC, true);
     $("t-foot").textContent = periodLabel(tKind, range) + " · ≈ " + fmt(-dep.conv, cur, true) + " en tout";
     $("t-next").disabled = tOffset >= 0;
 
+    // Entrées et reste : TOUT depuis le début (pas par semaine ni par mois)
+    var all = { start: new Date(0), end: new Date(8.64e15) };
+    var ent = totals(data.operations, "entree", all, cur);
+    var depAll = totals(data.operations, "depense", all, cur);
     $("t-in-conv").textContent = "≈ " + fmt(ent.conv, cur, "always");
-    var det = $("t-in-detail");
-    det.textContent = "";
-    det.appendChild(el("span", "nowrap", fmtUSD(ent.USD, "always")));
-    det.appendChild(document.createTextNode(" | "));
-    det.appendChild(el("span", "nowrap", fmtFC(ent.FC, "always")));
-    var left = ent.conv - dep.conv;
-    $("t-left-conv").textContent = "≈ " + fmt(left, cur, "always");
-    $("t-left-detail").textContent = "entrées − dépenses de " + (tKind === "week" ? "la semaine" : "ce mois");
+    fillDetail($("t-in-detail"), ent.USD, ent.FC);
+    $("t-left-conv").textContent = "≈ " + fmt(ent.conv - depAll.conv, cur, "always");
+    fillDetail($("t-left-detail"), ent.USD - depAll.USD, ent.FC - depAll.FC);
 
     var list = $("e-list");
     list.textContent = "";

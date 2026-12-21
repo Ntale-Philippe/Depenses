@@ -364,3 +364,6 @@ button { cursor: pointer; }
 .tabs { gap: 2px; padding-left: 6px; padding-right: 6px; }
 .tabs button { font-size: 13.5px; padding: 0 2px; }
 @media (max-width: 370px) { .tabs button { font-size: 12.5px; } }
+.card-when { margin: 2px 0 0; font-family: var(--font-mono); font-size: 11px; }
+.card-light .card-when { color: #55574F; }
+.card-dark .card-when { color: var(--muted); }
